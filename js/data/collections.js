@@ -35,7 +35,7 @@ export const COLLECTIONS = [
     name: "Dominio Delta [DLR]",
     eyebrow: "Set DLR · Trainer Box",
     storageKey: "dlr-collection",
-    gameSetMax: 76,
+    gameSetMax: 103,
     tcgdexSeries: "me",
     tcgdexSet: "me06",
     localImages: false,
