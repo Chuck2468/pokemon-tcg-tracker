@@ -3,6 +3,11 @@ import { COLLECTIONS } from "./data/collections.js";
 export const INVENTORY_ID = "inventory";
 export const DECKCHECK_ID = "deckcheck";
 export const DECKS_ID = "decks"; // Mis Mazos (solo admin)
+export const PACK_ID = "pack"; // Abrir sobres (solo admin)
+export const BACKUP_ID = "backup"; // Copia de seguridad (solo admin)
+export const REPRINTS_ID = "reprints"; // Grupos de reimpresiones (solo admin)
+export const SETGEN_ID = "setgen"; // Nuevo set desde TCGdex (solo admin)
+export const WISHLIST_ID = "wishlist"; // Lista de deseos (todos; solo el admin la edita)
 
 // La Calculadora de Daño es una "familia" de herramientas: una por cada
 // pareja de cartas (Mega + su pre-evolución). Cada pareja tiene su propio
@@ -30,6 +35,33 @@ export const state = {
   onlyAvailable: false, // filtro exclusivo del Inventario: solo cartas con copias libres (fuera de mazos)
   inDecks: {},         // "coleccion|card_id" -> {normal, reverse, holo, fullart}: copias asignadas a mazos
   saveError: false,
+
+  // Errores de carga por colección (id de colección -> mensaje). Si la
+  // lectura de Supabase falla, la colección NO se rellena con ceros (eso
+  // invitaba a "corregir" un stock que en realidad estaba bien): se apunta
+  // aquí y la vista enseña un aviso con botón de reintentar. "decks" se usa
+  // para el error de carga de Mis Mazos.
+  loadErrors: {},
+
+  // Lista de deseos del admin: Set de "colección|card_id", o null si aún no
+  // se ha cargado (ver wishlistService.js). El error de carga, si lo hay, va
+  // en loadErrors.wishlist.
+  wishlist: null,
+
+  // Texto del buscador de colecciones del menú (escritorio y móvil). Vive
+  // en el estado para que no se pierda al repintar.
+  navSearch: "",
+
+  // Abrir sobres (solo admin). El registro de la sesión vive solo en memoria:
+  // si recargas la página empieza de cero (las copias ya están guardadas).
+  pack: {
+    collectionId: null,  // colección hoja elegida (null = la última usada / la primera)
+    number: "",          // texto escrito en el campo de número
+    variant: null,       // "normal" | "reverse" | "holo" | "fullart" | null
+    qty: 1,
+    busy: false,         // guardando en Supabase (evita dobles Intro)
+    log: []              // [{collectionId, cardId, variant, added, isNew}] en orden de última modificación
+  },
 
   // Mis Mazos (solo admin). decks === null significa "aún sin cargar".
   decks: null,          // [{id, name, cards: [{id, collection, card_id, variant, qty}]}]

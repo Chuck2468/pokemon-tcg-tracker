@@ -35,11 +35,23 @@ export async function loadCollectionData(id) {
       };
     });
     state.cache[id] = cards;
+    delete state.loadErrors[id];
   } catch (error) {
     console.error(error);
-    // Si falla Supabase, cargar al menos la colección vacía
-    state.cache[id] = seedCards;
+    // Antes aquí se cargaba la colección "vacía" (todo a 0), lo que parecía
+    // stock real perdido. Ahora se deja sin cargar y se apunta el error: la
+    // vista enseña un aviso con botón de reintentar.
+    state.cache[id] = undefined;
+    state.loadErrors[id] = error.message || "Error desconocido";
   }
+}
+
+// Primer error de carga entre las colecciones indicadas (o null si ninguna
+// ha fallado). Sin ids, mira todas las colecciones hoja.
+export function loadErrorFor(ids){
+  const list = ids || leafCollections().map(c => c.id);
+  const failed = list.find(id => state.loadErrors[id]);
+  return failed ? state.loadErrors[failed] : null;
 }
 
 // Precarga en Supabase, a valor 0, las cartas de una colección (o

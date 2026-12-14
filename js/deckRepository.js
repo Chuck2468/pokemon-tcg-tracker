@@ -22,9 +22,11 @@ export const deckRepository = {
       .select("collection, card_id, normal_in_decks, reverse_in_decks, holo_in_decks, fullart_in_decks")
       .or("normal_in_decks.gt.0,reverse_in_decks.gt.0,holo_in_decks.gt.0,fullart_in_decks.gt.0");
 
+    // Lanza en vez de devolver []: una lista vacía haría creer que no hay
+    // ninguna copia en mazos (y todo saldría como "disponible").
     if (error) {
       console.error(error);
-      return [];
+      throw new Error(error.message || "No se pudieron leer las copias en mazos");
     }
 
     return data;
@@ -39,9 +41,11 @@ export const deckRepository = {
       .select("id, name, created_at, deck_cards(id, collection, card_id, variant, qty)")
       .order("created_at", { ascending: true });
 
+    // Lanza en vez de devolver []: una lista vacía se vería como "Aún no
+    // tienes mazos".
     if (error) {
       console.error(error);
-      return [];
+      throw new Error(error.message || "No se pudieron leer los mazos");
     }
 
     return data.map(d => ({ id: d.id, name: d.name, cards: d.deck_cards || [] }));

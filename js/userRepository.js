@@ -27,11 +27,15 @@ export const userRepository = {
       .eq("user_id", userId)
       .single();
     if (error) {
+      // PGRST116 = "no hay ninguna fila": el usuario no está autorizado.
       if (error.code === "PGRST116") {
         return null;
       }
+      // Cualquier otro error (red caída, Supabase pausado...) NO significa
+      // "no autorizado": se lanza para que handleSession enseñe el aviso de
+      // conexión en vez de la pantalla de "Acceso no autorizado".
       console.error(error);
-      return null;
+      throw new Error(error.message || "Error al leer el perfil");
     }
     return { role: data.role, avatarId: data.avatar_id };
   }

@@ -5,7 +5,8 @@
 
 let cachedGroups = null;
 
-async function loadReprintGroups(){
+// También la usa el generador de sets (views/setGenerator.js), solo para leer.
+export async function loadReprintGroups(){
   if(cachedGroups) return cachedGroups;
   // Ojo: a diferencia de los `import`, fetch() con ruta relativa se resuelve
   // contra la URL de la página (index.html), no contra la de este módulo.

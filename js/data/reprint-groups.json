@@ -7938,7 +7938,7 @@
     "id": "Masquerain",
     "reprints": [
       "DLR 003",
-      "DLR 077",
+      "DLR 104",
       "MEP 111"
     ]
   },
@@ -7946,7 +7946,7 @@
     "reprintGroup": 10935,
     "id": "Wimpod",
     "reprints": [
-      "DLR 008",
+      "DLR 010",
       "MEP 138"
     ]
   },
@@ -7954,25 +7954,25 @@
     "reprintGroup": 10936,
     "id": "Mega-Golisopod ex",
     "reprints": [
-      "DLR 009",
-      "DLR 089",
-      "DLR 107"
+      "DLR 011",
+      "DLR 118",
+      "DLR 135"
     ]
   },
   {
     "reprintGroup": 10937,
     "id": "Growlithe",
     "reprints": [
-      "DLR 010",
-      "DLR 078"
+      "DLR 018",
+      "DLR 106"
     ]
   },
   {
     "reprintGroup": 10938,
     "id": "Magmortar",
     "reprints": [
-      "DLR 013",
-      "DLR 079",
+      "DLR 021",
+      "DLR 107",
       "MEP 112"
     ]
   },
@@ -7980,8 +7980,8 @@
     "reprintGroup": 10939,
     "id": "Rotom Calor ex",
     "reprints": [
-      "DLR 015",
-      "DLR 090"
+      "DLR 023",
+      "DLR 119"
     ]
   },
   {
@@ -7996,50 +7996,50 @@
     "reprintGroup": 10941,
     "id": "Wishiwashi ex",
     "reprints": [
-      "DLR 021",
-      "DLR 091"
+      "DLR 029",
+      "DLR 120"
     ]
   },
   {
     "reprintGroup": 10942,
     "id": "Electivire",
     "reprints": [
-      "DLR 023",
-      "DLR 081"
+      "DLR 031",
+      "DLR 108"
     ]
   },
   {
     "reprintGroup": 10943,
     "id": "Raikou ex",
     "reprints": [
-      "DLR 024",
-      "DLR 092",
-      "DLR 108"
+      "DLR 033",
+      "DLR 121",
+      "DLR 136"
     ]
   },
   {
     "reprintGroup": 10944,
     "id": "Pincurchin",
     "reprints": [
-      "DLR 026",
-      "DLR 082"
+      "DLR 036",
+      "DLR 109"
     ]
   },
   {
     "reprintGroup": 10945,
     "id": "Mega-Golurk ex",
     "reprints": [
-      "DLR 033",
-      "DLR 093",
-      "DLR 109"
+      "DLR 047",
+      "DLR 122",
+      "DLR 137"
     ]
   },
   {
     "reprintGroup": 10946,
     "id": "Enamorus",
     "reprints": [
-      "DLR 034",
-      "DLR 083",
+      "DLR 048",
+      "DLR 110",
       "MEP 113"
     ]
   },
@@ -8047,66 +8047,65 @@
     "reprintGroup": 10947,
     "id": "Groudon",
     "reprints": [
-      "DLR 039",
-      "DLR 084"
+      "DLR 053",
+      "DLR 111"
     ]
   },
   {
     "reprintGroup": 10948,
     "id": "Inkay",
     "reprints": [
-      "DLR 047",
-      "DLR 085"
+      "DLR 068",
+      "DLR 113"
     ]
   },
   {
     "reprintGroup": 10949,
     "id": "Mega-Malamar ex",
     "reprints": [
-      "DLR 048",
-      "DLR 094"
+      "DLR 069",
+      "DLR 123"
     ]
   },
   {
     "reprintGroup": 10950,
     "id": "Azurill",
     "reprints": [
-      "DLR 054",
-      "DLR 086"
+      "DLR 080",
+      "DLR 115"
     ]
   },
   {
     "reprintGroup": 10951,
     "id": "Altaria",
     "reprints": [
-      "DLR 056",
-      "DLR 087"
+      "DLR 082",
+      "DLR 116"
     ]
   },
   {
     "reprintGroup": 10952,
     "id": "Kecleon",
     "reprints": [
-      "DLR 057",
-      "DLR 088"
+      "DLR 083",
+      "DLR 117"
     ]
   },
   {
     "reprintGroup": 10953,
     "id": "Mega-Rayquaza ex",
     "reprints": [
-      "DLR 058",
-      "DLR 095",
-      "DLR 110",
-      "DLR 113"
+      "DLR 084",
+      "DLR 138",
+      "DLR 141"
     ]
   },
   {
     "reprintGroup": 10955,
     "id": "Talonflame ex",
     "reprints": [
-      "DLR 062",
-      "DLR 096"
+      "DLR 088",
+      "DLR 124"
     ]
   },
 	{
